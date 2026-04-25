@@ -1,65 +1,83 @@
-import Image from "next/image";
+"use client";
+import dynamic from "next/dynamic";
+
+const CameraBooth = dynamic(() => import("@/components/CameraBooth"), {
+  ssr: false,
+});
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="relative min-h-screen overflow-hidden py-10">
+      {/* ── Floating Decorative Blobs ── */}
+      <div className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-pink-400 opacity-20 blur-3xl animate-float" />
+      <div className="pointer-events-none absolute top-1/2 -right-24 h-80 w-80 rounded-full bg-blue-400 opacity-20 blur-3xl animate-float delay-300" />
+      <div className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-purple-400 opacity-20 blur-3xl animate-float delay-500" />
+
+      {/* ── Hero Header ── */}
+      <header className="relative z-10 text-center mb-10">
+        <div className="animate-fade-in-up px-4">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/40 backdrop-blur-md px-4 py-1.5 border border-white/40 shadow-sm mb-6">
+            <span className="animate-pulse text-pink-500 text-lg">✨</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-pink-700"> Online Photobooth</span>
+          </div>
+          
+          <h1
+            className="text-6xl font-black tracking-tighter text-gray-900 md:text-8xl drop-shadow-sm"
+            style={{ fontFamily: "'Playfair Display', serif" }}
+          >
+            Snap<span className="text-transparent bg-clip-text bg-gradient-to-br from-pink-500 via-purple-500 to-blue-500">Booth</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-4 text-gray-600 text-base md:text-xl max-w-lg mx-auto font-medium leading-relaxed">
+            Abadikan momen seru dengan template estetik & filter premium langsung dari browsermu!
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      {/* ── How-To Section ── */}
+      <section className="mx-auto max-w-3xl px-4 pb-6 animate-fade-in-up delay-200">
+        <div className="glass rounded-3xl p-6 shadow-xl border border-white/50">
+          <h2 className="text-center text-xl font-bold text-gray-800 mb-5 flex items-center justify-center gap-2">
+            🎯 <span className="tracking-tight">Cara Pakai SnapBooth</span>
+          </h2>
+          <ol className="grid grid-cols-2 gap-4 md:grid-cols-4 text-center text-sm">
+            {[
+              { icon: "🖼️", step: "1", label: "Pilih Frame & Filter", color: "text-pink-600" },
+              { icon: "📷", step: "2", label: 'Klik "Mulai Foto"', color: "text-blue-600" },
+              { icon: "⏱️", step: "3", label: "Countdown 3 detik", color: "text-purple-600" },
+              { icon: "⬇️", step: "4", label: "Download strip foto", color: "text-orange-600" },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="flex flex-col items-center gap-2 rounded-2xl bg-white/90 p-4 shadow-md border border-gray-100 transition-transform hover:scale-105"
+              >
+                <span className="text-3xl mb-1">{item.icon}</span>
+                <span className={`font-bold uppercase text-[10px] tracking-widest ${item.color}`}>Step {item.step}</span>
+                <span className="font-semibold text-gray-700 leading-tight">{item.label}</span>
+              </div>
+            ))}
+          </ol>
+          <p className="mt-5 text-center text-xs font-medium text-gray-500 bg-gray-50/50 py-2 rounded-xl border border-gray-100">
+            ⚠️ Izin kamera diperlukan. Hanya berjalan di <strong>localhost</strong> atau <strong>HTTPS</strong>.
+          </p>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* ── Main App ── */}
+      <section className="px-4 pb-16">
+        <CameraBooth />
+      </section>
+
+      {/* ── Footer ── */}
+      <footer className="py-10 text-center animate-fade-in delay-500">
+        <div className="inline-block px-6 py-2 rounded-2xl bg-white/50 backdrop-blur-sm border border-white/20 shadow-sm">
+          <p className="text-sm font-medium text-gray-600">
+            Made with ❤️ · SnapBooth &copy; {new Date().getFullYear()}
+          </p>
+          <p className="text-xs font-bold text-gray-400 mt-1 tracking-widest uppercase">
+            Hak Cipta: Hasma Wasilatul Al Fariz
+          </p>
+        </div>
+      </footer>
+    </main>
   );
 }
