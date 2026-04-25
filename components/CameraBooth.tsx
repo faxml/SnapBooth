@@ -41,7 +41,11 @@ export default function CameraBooth() {
     setCamError(null);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: true,
+        video: {
+          facingMode: "user",
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        },
         audio: false,
       });
       streamRef.current = stream;
@@ -202,7 +206,7 @@ export default function CameraBooth() {
 
         {/* ─ Camera preview ─ */}
         {isActive && (
-          <div className="relative bg-neutral-900 aspect-video flex items-center justify-center overflow-hidden">
+          <div className="relative bg-neutral-900 aspect-[4/3] flex items-center justify-center overflow-hidden">
             {/* Video */}
             <video
               ref={videoRef}
@@ -339,7 +343,9 @@ export default function CameraBooth() {
       {/* ── Note about HTTPS ── */}
       {phase === "idle" && (
         <p className="mt-3 text-center text-xs text-gray-400 animate-fade-in delay-500">
-          💡 Fitur kamera memerlukan <strong>HTTPS</strong> atau <strong>localhost</strong> untuk berjalan.
+          💡 Tips: Gunakan <strong>Mode Portrait</strong> (HP berdiri) untuk hasil terbaik.
+          <br/>
+          Fitur kamera memerlukan <strong>HTTPS</strong> atau <strong>localhost</strong>.
         </p>
       )}
     </div>

@@ -69,7 +69,6 @@ export default function PhotoStrip({
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, STRIP_W, stripH);
 
-    // ── Add decorative pattern ──
     ctx.save();
     ctx.globalAlpha = 0.1;
     for (let i = 0; i < 20; i++) {
@@ -115,10 +114,29 @@ export default function PhotoStrip({
         roundRect(ctx, x, y, PHOTO_W, PHOTO_H, CORNER_RADIUS);
         ctx.clip();
 
-        // Draw photo with enhanced quality
+        // Draw photo with enhanced quality (Center Crop / Object-Fit: Cover)
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(img, 0, 0, img.width, img.height, x, y, PHOTO_W, PHOTO_H);
+        
+        const imgRatio = img.width / img.height;
+        const targetRatio = PHOTO_W / PHOTO_H;
+        let sx, sy, sw, sh;
+        
+        if (imgRatio > targetRatio) {
+          // Image is wider than target
+          sh = img.height;
+          sw = img.height * targetRatio;
+          sx = (img.width - sw) / 2;
+          sy = 0;
+        } else {
+          // Image is taller than target
+          sw = img.width;
+          sh = img.width / targetRatio;
+          sx = 0;
+          sy = (img.height - sh) / 2;
+        }
+        
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, PHOTO_W, PHOTO_H);
 
         ctx.restore();
 
@@ -287,8 +305,8 @@ export default function PhotoStrip({
             <div className="relative rounded-2xl overflow-hidden bg-white/10 backdrop-blur-sm">
               <canvas 
                 ref={canvasRef} 
-                className="block max-w-full rounded-2xl" 
-                style={{ maxWidth: 380 }} 
+                className="block w-full h-auto rounded-2xl mx-auto shadow-inner" 
+                style={{ maxWidth: 320 }} 
               />
               
               {/* Holographic shine effect */}
@@ -303,8 +321,8 @@ export default function PhotoStrip({
           </div>
           
           {/* Floating quality badge */}
-          <div className="absolute -top-3 -right-3 glass rounded-full px-3 py-1 border border-white/30">
-            <span className="text-white text-xs font-bold flex items-center gap-1">
+          <div className="absolute -top-3 -right-3 glass rounded-full px-3 py-1 border border-white/30 shadow-sm">
+            <span className="text-gray-700 text-xs font-bold flex items-center gap-1">
               <span className="text-yellow-400 animate-bounce-gentle">⭐</span>
               HD Quality
             </span>
@@ -349,13 +367,13 @@ export default function PhotoStrip({
       {/* Enhanced success message with stats */}
       <div className="glass-strong rounded-2xl px-8 py-4 animate-fade-in delay-300 border border-white/20">
         <div className="flex flex-col items-center gap-2">
-          <p className="text-white font-bold text-lg flex items-center gap-3">
+          <p className="text-gray-800 font-bold text-lg flex items-center gap-3">
             <span className="text-green-400 animate-bounce-gentle text-2xl">🎉</span>
             Foto strip berhasil dibuat!
             <span className="text-green-400 animate-bounce-gentle text-2xl">🎉</span>
           </p>
           
-          <div className="flex gap-6 text-sm text-white/70">
+          <div className="flex gap-6 text-sm text-gray-600">
             <div className="flex items-center gap-2">
               <span className="text-blue-400">📸</span>
               <span>{photos.length} Photos</span>
